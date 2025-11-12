@@ -1,0 +1,291 @@
+/* ================================== */
+/* 1. STYLES GLOBAUX ET RÉINITIALISATION */
+/* ================================== */
+
+/* '*' sélectionne TOUS les éléments de la page. */
+* {
+  margin: 0; /* Supprime toutes les marges par défaut des navigateurs. */
+  padding: 0; /* Supprime tous les paddings (rembourrages) par défaut. */
+  
+  /* C'est une règle très importante. */
+  /* Elle dit au navigateur d'inclure le padding et la bordure */
+  /* dans la largeur/hauteur totale d'un élément. */
+  /* Ça rend la gestion des tailles BEAUCOUP plus facile. */
+  box-sizing: border-box;
+}
+
+/* 'html' définit le comportement de défilement pour toute la page. */
+html {
+  /* Permet un défilement fluide lorsqu'on clique sur un lien ancre (comme #products). */
+  scroll-behavior: smooth;
+}
+
+/* 'body' définit les styles de base pour le texte de toute la page. */
+body {
+  /* Définit la famille de police par défaut. */
+  font-family: Arial, Helvetica, sans-serif;
+  /* Couleur de texte par défaut (un gris foncé, plus doux que le noir). */
+  color: #333;
+  /* Hauteur de ligne par défaut pour une meilleure lisibilité. */
+  line-height: 1.6;
+}
+
+/* 'img' cible toutes les images. */
+img {
+  /* Assure que les images ne dépassent jamais la largeur de leur conteneur. */
+  max-width: 100%;
+  /* Garde les proportions de l'image (évite de l'étirer). */
+  height: auto;
+}
+
+/* 'a' cible tous les liens. */
+a {
+  /* Supprime le soulignement par défaut des liens. */
+  text-decoration: none;
+  /* Définit une couleur de lien de base. */
+  color: #007bff;
+}
+
+/* 'ul' cible toutes les listes non ordonnées. */
+ul {
+  /* Supprime les puces (•) des listes. */
+  list-style-type: none;
+}
+
+/* ================================== */
+/* 2. CLASSES UTILITAIRES (OUTILS)   */
+/* ================================== */
+
+/* C'est la classe que nous avons utilisée pour centrer notre contenu. */
+.container {
+  /* La largeur maximale que notre contenu peut prendre (sur les grands écrans). */
+  max-width: 1100px;
+  /* Sur les petits écrans, il prendra 90% de la largeur. */
+  width: 90%;
+  /* 'margin: 0 auto' est l'astuce classique pour centrer un bloc. */
+  /* 0 en haut/bas, 'auto' à gauche/droite (le navigateur calcule). */
+  margin: 0 auto;
+}
+
+/* C'est notre classe outil pour centrer le texte. */
+.text-center {
+  text-align: center;
+}
+
+/* Style pour les titres de nos sections. */
+.section-title {
+  font-size: 2.2rem; /* Taille de police. */
+  margin-bottom: 40px; /* Espace en dessous du titre. */
+  padding-bottom: 10px; /* Espace sous le texte (pour la bordure). */
+  border-bottom: 2px solid #f0f0f0; /* Ligne de séparation subtile. */
+}
+
+/* ================================== */
+/* 3. EN-TÊTE (HEADER) ET NAVBAR     */
+/* ================================== */
+
+.main-header {
+  background-color: #ffffff; /* Fond blanc. */
+  /* Ajoute une ombre légère sous la navbar pour la détacher. */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  /* 'sticky' est un super pouvoir : la navbar reste collée en haut */
+  /* quand on fait défiler la page. */
+  position: sticky;
+  top: 0; /* Obligatoire pour 'sticky' : se colle au pixel 0 du haut. */
+  width: 100%; /* Prend toute la largeur. */
+  z-index: 10; /* S'assure qu'elle est au-dessus des autres éléments. */
+}
+
+/* On cible le .container DANS la .navbar. */
+.navbar .container {
+  /* ON UTILISE FLEXBOX ! */
+  /* C'est le meilleur outil pour aligner des éléments. */
+  display: flex;
+  /* Aligne les éléments sur l'axe horizontal. */
+  /* 'space-between' met le 1er (logo) à gauche et le 2e (menu) à droite. */
+  justify-content: space-between;
+  /* Aligne les éléments sur l'axe vertical (au centre). */
+  align-items: center;
+  /* Définit une hauteur fixe pour notre barre de navigation. */
+  height: 70px;
+}
+
+/* Style du logo. */
+.nav-logo {
+  font-size: 1.8rem; /* Taille de police plus grande. */
+  font-weight: bold; /* En gras. */
+  color: #333; /* Couleur sombre. */
+}
+
+/* Style du menu (la liste 'ul'). */
+.nav-menu {
+  display: flex; /* On utilise aussi flexbox pour les liens. */
+  /* 'gap' ajoute un espace ENTRE les éléments (ici, 20px entre chaque 'li'). */
+  gap: 20px;
+}
+
+/* Style des liens de navigation. */
+.nav-link {
+  color: #555; /* Gris foncé. */
+  font-weight: 500; /* Un peu plus gras que la normale. */
+  /* 'transition' crée une animation douce quand la couleur change. */
+  transition: color 0.3s ease-in-out;
+}
+
+/* Style des liens au survol de la souris. */
+.nav-link:hover {
+  color: #007bff; /* Devient bleu. */
+}
+
+/* ================================== */
+/* 4. SECTION PRODUITS              */
+/* ================================== */
+
+/* Style de la section entière. */
+.product-section {
+  /* 'padding' ajoute de l'espace à l'intérieur de la section. */
+  /* 60px en haut/bas, 0 à gauche/droite. */
+  padding: 60px 0;
+  /* Un fond gris très clair pour contraster avec le blanc. */
+  background-color: #f9f9f9;
+}
+
+/* C'EST ICI QUE LA MAGIE RESPONSIVE OPÈRE (pour la grille). */
+.product-grid {
+  /* On utilise CSS GRID ! */
+  display: grid;
+  
+  /* C'est la ligne la plus importante. */
+  /* 'repeat(auto-fit, ...)' : Répète autant de colonnes que possible. */
+  /* 'minmax(280px, 1fr)' : Chaque colonne doit faire au MINIMUM 280px, */
+  /* et au MAXIMUM 1 fraction (1fr) de l'espace. */
+  /* SUR GRAND ÉCRAN : ça met 3 ou 4 colonnes. */
+  /* SUR PETIT ÉCRAN : ça passe automatiquement à 1 colonne (car 280px ne rentre plus). */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  
+  /* Ajoute un espace de 20px entre chaque fiche. */
+  gap: 20px;
+}
+
+/* Style de la fiche produit (la "carte"). */
+.product-card {
+  background-color: #fff; /* Fond blanc. */
+  border-radius: 8px; /* Coins arrondis. */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); /* Ombre très subtile. */
+  overflow: hidden; /* Cache tout ce qui dépasse (comme les coins de l'image). */
+  /* On utilise flexbox en colonne pour pousser le bouton en bas. */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Style de l'image du produit. */
+.product-card img {
+  width: 100%; /* L'image prend 100% de la largeur de la carte. */
+  /* On force une hauteur fixe pour que toutes les cartes soient alignées. */
+  height: 200px; 
+  /* 'object-fit: cover' évite que l'image soit déformée. */
+  /* Elle "zoome" pour remplir l'espace. */
+  object-fit: cover;
+}
+
+/* Conteneur du texte de la fiche. */
+.product-info {
+  padding: 20px; /* Espace à l'intérieur de la boîte de texte. */
+  /* C'est l'astuce pour pousser le bouton en bas ! */
+  display: flex;
+  flex-direction: column;
+  /* 'flex-grow: 1' dit à ce bloc : "prends tout l'espace vertical restant". */
+  flex-grow: 1;
+}
+
+.product-name {
+  font-size: 1.25rem;
+  margin-bottom: 10px; /* Espace sous le nom. */
+}
+
+.product-description {
+  font-size: 0.9rem;
+  color: #666; /* Gris plus clair. */
+  /* 'flex-grow: 1' dit à la description de grandir */
+  /* (ce qui pousse le bouton en bas). */
+  flex-grow: 1;
+  margin-bottom: 15px; /* Espace avant le bouton. */
+}
+
+/* Style du bouton. */
+.btn {
+  display: inline-block; /* Se comporte comme du texte mais accepte padding. */
+  background-color: #007bff; /* Couleur de fond (bleu). */
+  color: #fff; /* Texte blanc. */
+  padding: 10px 15px; /* 10px haut/bas, 15px gauche/droite. */
+  border-radius: 5px; /* Coins arrondis. */
+  font-weight: bold;
+  text-align: center;
+  transition: background-color 0.3s ease-in-out; /* Animation au survol. */
+}
+
+.btn:hover {
+  background-color: #0056b3; /* Bleu plus foncé au survol. */
+}
+
+/* ================================== */
+/* 5. PIED DE PAGE (FOOTER)         */
+/* ================================== */
+
+.main-footer {
+  background-color: #333; /* Fond sombre. */
+  color: #fff; /* Texte blanc. */
+  padding: 30px 0; /* Espace haut/bas. */
+  margin-top: auto; /* (Utile si le contenu est court, pousse le footer en bas) */
+}
+
+/* ================================== */
+/* 6. REQUÊTES MÉDIA (LE VRAI RESPONSIVE) */
+/* ================================== */
+
+/* Cette règle s'applique SEULEMENT si la largeur de l'écran */
+/* est de 768px OU MOINS (tablettes et mobiles). */
+@media (max-width: 768px) {
+  
+  /* Sur mobile, on doit changer la navbar. */
+  
+  .navbar .container {
+    /* On change l'alignement de 'flex' en colonne. */
+    /* (Le logo sera en haut, le menu en bas). */
+    flex-direction: column;
+    /* On réinitialise la hauteur fixe. */
+    height: auto;
+  }
+  
+  .nav-logo {
+    /* On centre le logo et on lui donne de l'espace. */
+    padding: 15px 0;
+  }
+  
+  .nav-menu {
+    /* Le menu 'ul' prend 100% de la largeur. */
+    width: 100%;
+    /* On met les liens en colonne. */
+    flex-direction: column;
+  }
+  
+  .nav-item {
+    /* Chaque 'li' prend 100% de la largeur. */
+    width: 100%;
+    /* On centre le texte. */
+    text-align: center;
+  }
+  
+  .nav-link {
+    /* Le lien 'a' s'affiche comme un bloc (prend 100% de la largeur). */
+    display: block;
+    /* On ajoute du padding pour qu'il soit facile à cliquer. */
+    padding: 10px;
+    /* On ajoute une bordure pour séparer les liens. */
+    border-bottom: 1px solid #ddd;
+    background-color: #f9f9f9; /* Léger fond pour le menu mobile. */
+  }
+
+  /* Note: Notre grille de produits '.product-grid' est DEJA responsive */
+  /* grâce à 'auto-fit' et 'minmax'. On n'a pas besoin d'y toucher ici. */
+}
